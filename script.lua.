@@ -1,0 +1,52 @@
+local Stores = {
+    "Bank",
+    "Jewelry Store",
+    "Museum",
+    "Donut Shop",
+    "Gas Station",
+    "Airdrop",
+    "Mansion",
+    "Casino",
+    "Oil Rig"
+}
+
+local Running = true
+local CurrentStore = 1
+local CashCollected = 0
+
+local function isAvailable(store)
+    print("Checking availability: " .. store)
+    return true
+end
+
+local function handleNPCs()
+    print("Checking for test NPCs...")
+    -- Add your own Studio NPC combat logic here.
+end
+
+local function robStore(store)
+    if not isAvailable(store) then
+        return
+    end
+
+    print("Traveling to " .. store)
+    task.wait(3)
+
+    handleNPCs()
+
+    print("Robbing " .. store)
+    task.wait(5)
+
+    CashCollected = CashCollected + 1000
+    print("Cash collected: $" .. CashCollected)
+end
+
+while Running do
+    local store = Stores[CurrentStore]
+
+    robStore(store)
+
+    CurrentStore = CurrentStore % #Stores + 1
+
+    task.wait(2)
+end
